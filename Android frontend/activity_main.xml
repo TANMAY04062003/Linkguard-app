@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/page_bg" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="22dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:text="PHISHGUARD" android:textColor="@color/brand_blue"
+            android:textSize="13sp" android:textStyle="bold" android:letterSpacing="0.16"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Check before you click."
+            android:textColor="@color/text_primary" android:textSize="29sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="Paste a website link below to check it against online threat intelligence."
+            android:textColor="@color/text_secondary" android:textSize="15sp"/>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="25dp"
+            app:cardBackgroundColor="@android:color/white" app:cardCornerRadius="18dp" app:cardElevation="2dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Website URL" android:textColor="@color/text_primary"
+                    android:textStyle="bold" android:textSize="15sp"/>
+                <EditText android:id="@+id/urlInput" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:background="@drawable/input_background" android:hint="https://example.com"
+                    android:inputType="textUri" android:autofillHints="url" android:padding="14dp"
+                    android:singleLine="true" android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_hint" android:textSize="14sp"/>
+                <Button android:id="@+id/scanButton" android:layout_width="match_parent"
+                    android:layout_height="54dp" android:layout_marginTop="14dp"
+                    android:backgroundTint="@color/brand_blue" android:text="SCAN URL"
+                    android:textColor="@android:color/white" android:textStyle="bold"/>
+                <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent" android:layout_height="4dp"
+                    android:layout_marginTop="12dp" android:indeterminate="true" android:visibility="gone"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="25dp" android:text="SCAN RESULT"
+            android:textColor="@color/text_secondary" android:textSize="12sp"
+            android:textStyle="bold" android:letterSpacing="0.12"/>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            app:cardBackgroundColor="@android:color/white" app:cardCornerRadius="18dp" app:cardElevation="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:id="@+id/verdictText" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="WAITING FOR SCAN"
+                    android:textColor="@color/text_secondary" android:textSize="21sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/scoreText" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                    android:textColor="@color/text_primary" android:textSize="15sp"/>
+                <TextView android:id="@+id/explanationText" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="9dp"
+                    android:text="Your scan result will appear here." android:textColor="@color/text_secondary"
+                    android:textSize="14sp"/>
+                <TextView android:id="@+id/detailsText" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                    android:textColor="@color/text_primary" android:textSize="13sp" android:lineSpacingExtra="4dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="25dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="RECENT SCANS" android:textColor="@color/text_secondary"
+                android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.12"/>
+            <Button android:id="@+id/historyButton" android:layout_width="wrap_content"
+                android:layout_height="42dp" android:backgroundTint="@color/light_blue"
+                android:text="REFRESH" android:textColor="@color/brand_blue" android:textSize="11sp"/>
+        </LinearLayout>
+        <TextView android:id="@+id/historyText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="9dp"
+            android:background="@drawable/history_background" android:padding="14dp"
+            android:text="Your previous scans will appear here." android:textColor="@color/text_primary"
+            android:textSize="13sp" android:lineSpacingExtra="4dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:gravity="center"
+            android:text="No detection does not guarantee a website is safe."
+            android:textColor="@color/text_hint" android:textSize="11sp"/>
+    </LinearLayout>
+</ScrollView>

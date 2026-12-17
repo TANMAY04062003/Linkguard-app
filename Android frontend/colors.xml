@@ -1,0 +1,5 @@
+<resources>
+    <color name="page_bg">#F5F8FC</color><color name="brand_blue">#2457C5</color>
+    <color name="light_blue">#E7EEFF</color><color name="text_primary">#17243A</color>
+    <color name="text_secondary">#65748B</color><color name="text_hint">#8794A8</color>
+</resources>
